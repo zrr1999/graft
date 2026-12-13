@@ -30,11 +30,8 @@ jobs:
           - label: linux-x86_64
             runner: ubuntu-latest
             artifact: wheel-linux-x86_64
-          - label: macos-x86_64
-            runner: macos-15-intel
-            artifact: wheel-macos-x86_64
           - label: macos-arm64
-            runner: macos-14
+            runner: macos-15
             artifact: wheel-macos-arm64
           - label: windows-x86_64
             runner: windows-latest

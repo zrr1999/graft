@@ -54,7 +54,7 @@ target/debug/graft
 target/debug/graftd
 ```
 
-PyPI 发行包名预留为 `graftkit`，命令名仍是 `graft`。
+PyPI 发行包名预留为 `graftkit`，命令名仍是 `graft`。 macOS 的预编译 wheel 仅支持 Apple Silicon（arm64）。
 
 ## 快速开始
 
