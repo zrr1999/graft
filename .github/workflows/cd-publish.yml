@@ -172,7 +172,7 @@ jobs:
           path: dist
           merge-multiple: true
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2 # jactionlint ignore=superfluous-actions
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2 # arbitre ignore=superfluous-actions
         with:
           generate_release_notes: true
           files: |

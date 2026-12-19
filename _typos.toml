@@ -6,6 +6,7 @@ extend-ignore-re = [
 ]
 
 [default.extend-words]
+arbitre = "arbitre"
 blake3 = "blake3"
 gitoxide = "gitoxide"
 graft = "graft"

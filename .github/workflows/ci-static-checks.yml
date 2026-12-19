@@ -32,7 +32,7 @@ jobs:
 
       - name: Install Lean
         shell: bash
-        run: | # jactionlint ignore=unverified-download
+        run: | # arbitre ignore=unverified-download
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
             | sh -s -- -y --default-toolchain "$(cat lean-toolchain)"
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
@@ -42,3 +42,8 @@ jobs:
 
       - name: Run prek hooks
         run: just prek
+
+      - name: Lint GitHub Actions workflows
+        uses: jdx/arbitre@e96132ce6c8d7f0053b56b652f86d8b5ae3e8ef5 # v3.1.0
+        with:
+          online: "false"
