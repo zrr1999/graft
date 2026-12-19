@@ -16,13 +16,14 @@ jobs:
   title:
     name: PR title
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       - name: Check PR title
-        uses: zendev-lab/zendev/actions/validate-title@8f336868ce2cd685cfa8c62882acefc3acbb4ead # v0.1.0
+        uses: zendev-lab/zendev/actions/validate-title@66d020624b6d3e318c3e5c26acab29458998b74d # v0.6.0
         with:
           text: ${{ github.event.pull_request.title }}
           profile: zendev
@@ -30,12 +31,13 @@ jobs:
   body:
     name: PR body
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       - name: Check PR body
-        uses: zendev-lab/zendev/actions/validate-body@344af123be2442a48ae791935bf4df5f8fb2539b # v0.1.0
+        uses: zendev-lab/zendev/actions/validate-body@66d020624b6d3e318c3e5c26acab29458998b74d # v0.6.0
         with:
           body: ${{ github.event.pull_request.body }}
