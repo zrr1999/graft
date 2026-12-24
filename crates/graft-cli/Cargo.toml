@@ -11,11 +11,11 @@ license.workspace = true
 name = "graft"
 path = "src/main.rs"
 
-[[bin]]
-name = "graftd"
-path = "src/graftd.rs"
-
 [dependencies]
 anyhow.workspace = true
-graft-daemon = { path = "../graft-daemon" }
-graft-runtime = { path = "../graft-runtime" }
+clap.workspace = true
+graft-core = { path = "../graft-core" }
+graft-git = { path = "../graft-git" }
+graft-providers = { path = "../graft-providers" }
+serde_json.workspace = true
+time.workspace = true

@@ -1,6 +1,8 @@
 # Build artifacts
 /target
 /dist
+/web/node_modules
+/web/dist
 
 # Local runtime and agent state
 /.graft/

@@ -30,12 +30,26 @@ jobs:
       - uses: taiki-e/install-action@09c9a90413186d3ef2b34fb38ffaf131655e6d2a # just
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
-      - name: Install Lean
+      - name: Install Spore
         shell: bash
-        run: | # arbitre ignore=unverified-download
-          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
-            | sh -s -- -y --default-toolchain "$(cat lean-toolchain)"
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+        env:
+          SPORE_VERSION: "0.0.1-alpha.2"
+          SPORE_SHA256: "2dcc64704d9e90f923f4fa4d91acfaffba041c71f9f3b19968517c5af612dbda"
+        run: |
+          set -euo pipefail
+          tmp_dir="$(mktemp -d)"
+          trap 'rm -rf "$tmp_dir"' EXIT
+          archive="spore-${SPORE_VERSION}-x86_64-unknown-linux-musl.tar.gz"
+          url="https://github.com/spore-lang/spore/releases/download/v${SPORE_VERSION}/${archive}"
+          curl --proto '=https' --tlsv1.2 -fsSL "$url" -o "$tmp_dir/$archive"
+          echo "${SPORE_SHA256}  $tmp_dir/$archive" | sha256sum -c -
+          tar -xzf "$tmp_dir/$archive" -C "$tmp_dir"
+          bin_dir="$HOME/.local/bin"
+          mkdir -p "$bin_dir"
+          cp "$tmp_dir/spore-${SPORE_VERSION}-x86_64-unknown-linux-musl/bin/"* "$bin_dir/"
+          chmod +x "$bin_dir/"*
+          echo "$bin_dir" >> "$GITHUB_PATH"
+          "$bin_dir/spore" --version
 
       - name: Run static checks
         run: just check
