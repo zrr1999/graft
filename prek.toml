@@ -49,5 +49,8 @@ repo = "local"
 hooks = [
   { id = "cargo-fmt", name = "cargo-fmt", entry = "cargo fmt --all --", language = "system", types = ["rust"], pass_filenames = false },
   { id = "cargo-clippy", name = "cargo-clippy", entry = "cargo clippy --locked --workspace --all-targets -- -D warnings", language = "system", types = ["rust"], pass_filenames = false },
-  { id = "lean-kernel", name = "lean-kernel", entry = "lean formal/kernel.lean", language = "system", files = '^formal/kernel\.lean$', pass_filenames = false },
+  { id = "spore-format", name = "spore-format", entry = "spore format --check formal/kernel.sp", language = "system", files = '^formal/.*\.sp$', pass_filenames = false },
+  { id = "spore-check", name = "spore-check", entry = "spore check --deny-warnings formal/kernel.sp", language = "system", files = '^formal/.*\.sp$', pass_filenames = false },
+  { id = "spore-test", name = "spore-test", entry = "spore test formal/kernel.sp", language = "system", files = '^formal/.*\.sp$', pass_filenames = false },
+  { id = "public-hygiene", name = "public-hygiene", entry = "python3 scripts/check_public_hygiene.py", language = "system", exclude = "^(?:Cargo\\.lock|package-lock\\.json|web/package-lock\\.json|scripts/check_public_hygiene\\.py)$" },
 ]

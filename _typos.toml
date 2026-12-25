@@ -7,15 +7,13 @@ extend-ignore-re = [
 
 [default.extend-words]
 arbitre = "arbitre"
-blake3 = "blake3"
-gitoxide = "gitoxide"
+diffstat = "diffstat"
 graft = "graft"
 graftkit = "graftkit"
-rusqlite = "rusqlite"
-safetensors = "safetensors"
+numstat = "numstat"
 serde = "serde"
 worktree = "worktree"
 worktrees = "worktrees"
 
 [files]
-extend-exclude = ["target/", "dist/", ".graft/", ".spark/"]
+extend-exclude = ["target/", "dist/", "web/node_modules/", "web/dist/", ".graft/", ".spark/"]

@@ -1,11 +1,11 @@
 [project]
 name = "graftkit"
-description = "Constraint-aware patch runtime for agent changes"
+description = "Git-native multi-worktree CR dependency graph, conflict matrix, and merge planner"
 readme = "README.md"
 requires-python = ">=3.13"
 license = "MIT"
 authors = [{ name = "Zhan Rongrui" }]
-keywords = ["agent", "evidence", "git", "patch", "runtime"]
+keywords = ["agent", "code-review", "git", "merge-tree", "worktree"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Environment :: Console",
@@ -32,5 +32,6 @@ build-backend = "maturin"
 
 [tool.maturin]
 bindings = "bin"
+include = [{ path = "web/dist/index.html", format = "sdist" }]
 manifest-path = "crates/graft-cli/Cargo.toml"
 strip = true
